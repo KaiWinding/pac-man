@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>吃豆人 2018–2026</title>
+  <meta name="claude:search" content="一款 3D 吃豆人小游戏。在会发光的迷宫里吃豆子、躲幽灵，按住 Z 倒流时间，被撤销的自己会变成残影一起帮忙。十四关对应 2018 年旧版的提交记录，从深夜玩到清晨，按 T 可以切回 2018 年的画面。">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#05071a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 16 29 8A15 15 0 1 0 29 24Z' fill='%23ffcf1a'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <!-- 2018 年的画面，布局照搬当年的 index.html -->
+  <div id="retro" aria-hidden="true">
+    <div class="board">
+      <canvas width="550" height="475"></canvas>
+      <div class="panel">
+        <p>剩余生命：<span class="hp">3</span></p>
+        <p>分数：<span class="pts">0</span></p>
+        <p>关卡：&nbsp;<span class="lvl">1</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="pops"></div>
+
+  <div id="hud" hidden>
+    <div class="left">
+      <output id="score">0</output>
+      <div id="lives" role="img"></div>
+      <code id="hash"></code>
+    </div>
+    <div class="right">
+      <button id="btn-pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button id="btn-mute" aria-label="静音"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
+      <button id="btn-retro" aria-label="切换 2018 年的画面">2018</button>
+    </div>
+    <button id="undo" aria-label="按住倒流时间">
+      <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="fill" cx="50" cy="50" r="44" pathLength="100"/></svg>
+      <b class="key">Z</b><span>倒流</span>
+    </button>
+    <p id="hint"></p>
+  </div>
+
+  <section id="title" class="screen">
+    <div class="copy">
+      <h1>吃豆人</h1>
+      <p>2018 年刚学编程时写的小游戏，<br>八年后从头重写了一遍。</p>
+      <nav>
+        <button class="main" id="btn-start">开始</button>
+        <button id="btn-log">关卡</button>
+        <button id="btn-old">玩 2018 原版</button>
+      </nav>
+    </div>
+  </section>
+
+  <section id="log" class="screen" hidden>
+    <header><h2>每个提交都是一关</h2><button id="btn-back">返回</button></header>
+    <ol id="commits"></ol>
+  </section>
+
+  <section id="card" class="screen" hidden aria-live="polite">
+    <div><p class="when"></p><h2></h2><p class="tip"></p></div>
+  </section>
+
+  <section id="pause" class="screen veil" hidden>
+    <div class="box">
+      <h2>暂停</h2>
+      <dl>
+        <div><dt>移动</dt><dd><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd></div>
+        <div><dt>倒流时间</dt><dd>按住 <kbd>Z</kbd></dd></div>
+        <div><dt>2018 年画面</dt><dd><kbd>T</kbd></dd></div>
+        <div><dt>静音</dt><dd><kbd>M</kbd></dd></div>
+      </dl>
+      <nav><button class="main" id="btn-resume">继续</button><button id="btn-quit">回到标题</button></nav>
+    </div>
+  </section>
+
+  <section id="over" class="screen veil" hidden>
+    <div class="box"><h2>被抓住了</h2><p id="over-score"></p><nav><button class="main" id="btn-retry">再来一次</button><button id="btn-quit2">回到标题</button></nav></div>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <div><p class="big"><b id="days"></b> 天</p><p id="end-text"></p><nav><button class="main" id="btn-quit3">回到标题</button></nav></div>
+  </section>
+
+  <section id="old" hidden>
+    <iframe title="2018 年的原版吃豆人" src="about:blank"></iframe>
+    <button id="btn-old-close">返回 2026</button>
+  </section>
+
+  <p id="fallback" hidden></p>
+
+  <script src="src/commits.js"></script>
+  <script src="src/maze.js"></script>
+  <script src="src/sim.js"></script>
+  <script src="src/sprites.js"></script>
+  <script src="src/geometry.js"></script>
+  <script src="src/shaders.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/stage.js"></script>
+  <script src="src/retro.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
